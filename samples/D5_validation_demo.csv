@@ -1,0 +1,10 @@
+delivery_id,dispatch_datetime,weekday,dispatch_hour,distance_km,package_weight_kg,vehicle_type,traffic_level,weather,stop_sequence,driver_experience_months,warehouse_load_pct,promised_minutes,urban_density,delivery_duration_minutes
+TEST-001,2025-01-28T11:00:00Z,Tuesday,11,8.5,1.5,bike,low,clear,1,12,50,55,suburban,42
+TEST-001,2025-01-28T11:00:00Z,Tuesday,11,8.5,1.5,bike,low,clear,1,12,50,55,suburban,42
+ TEST-002 ,28/01/2025 18:00:00+07:00,Tuesday,11,8.5,1.5,bike,low,clear,1,12,50,55,suburban,42
+TEST-003,2025-01-28T11:00:00Z,Tuesday,11,-2,1.5,bike,low,clear,1,12,50,55,suburban,42
+TEST-004,2025-01-28T11:00:00Z,Tuesday,11,8.5,1.5,,low,clear,1,12,50,55,suburban,42
+TEST-005,2025-01-28 11:00:00,Tuesday,11,8.5,1.5,bike,low,clear,1,12,50,55,suburban,42
+TEST-006,2025-01-28T11:00:00Z,Tuesday,11,5,1.5,bike,low,clear,1,12,50,55,suburban,42
+TEST-006,2025-01-28T11:00:00Z,Tuesday,11,7,1.5,bike,low,clear,1,12,50,55,suburban,42
+,,,,,,,,,,,,,,

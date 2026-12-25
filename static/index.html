@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LOGISTICS IQ | Yellow–Black Intelligence System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261222-3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+
+<!-- ========================================================================
+     AUTH LOBBY (2-Step: Landing Hero -> Split-Screen Login in Yellow & Black)
+     ======================================================================== -->
+<div id="authLobby" class="auth-lobby" aria-label="Cổng giới thiệu và đăng nhập LOGISTICS IQ">
+
+  <!-- STEP 1: FULL-SCREEN LANDING HERO -->
+  <section id="lobbyLanding" class="lobby-view is-active" aria-label="Trang giới thiệu">
+    <div class="lobby-bg" aria-hidden="true">
+      <img
+        src="https://images.unsplash.com/photo-1591419478162-a4dd21b7ec0a?auto=format&fit=crop&w=1920&q=80"
+        alt=""
+        onerror="this.style.display='none'"
+      >
+      <div class="lobby-scrim"></div>
+      <div class="lobby-grid-bg"></div>
+      <div class="lobby-yellow-slash"></div>
+    </div>
+
+    <header class="lobby-header">
+      <div class="lobby-header-inner">
+        <a href="#lobby" class="lobby-brand" data-lobby-home>
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 21V9h14v12M19 13h5l4 5v3h-9M5 21h3m7 0h6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="11.5" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+              <circle cx="24" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+              <path d="m6 5 6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="lobby-brand-name">LOGISTICS<span>IQ</span></span>
+        </a>
+
+        <nav class="lobby-nav" aria-label="Điều hướng giới thiệu">
+          <button type="button" class="lobby-nav-link active" data-lobby-home>Trang chủ</button>
+          <button type="button" class="lobby-nav-link" data-lobby-info="features">Tính năng</button>
+          <button type="button" class="lobby-nav-link" data-lobby-info="kpi">Phân tích KPI</button>
+          <button type="button" class="btn small lobby-nav-cta" id="headerLoginBtn">Đăng nhập</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="lobby-hero-content">
+      <div class="lobby-hero-copy">
+        <div class="lobby-pill-badge">
+          <span class="lobby-pulse-dot" aria-hidden="true"></span>
+          <span>Hệ thống Điều hành &amp; Phân tích Hành trình GPS</span>
+        </div>
+
+        <h1>
+          Phân tích hành trình<br>
+          <span>Bằng dữ liệu GPS</span>
+        </h1>
+
+        <p>
+          Nền tảng nhập và phân tích dữ liệu lịch sử giao hàng &amp; GPS từ tệp CSV/XLSX giúp tính quãng đường (Haversine), đo thời gian chuyến xe, phát hiện điểm dừng bất thường và đánh giá KPI vận hành.
+        </p>
+
+        <div class="lobby-cta-row">
+          <button type="button" id="goToLoginBtn" class="btn lobby-primary-btn">
+            <span>Bắt đầu trải nghiệm</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn secondary lobby-secondary-btn" data-lobby-info="features">
+            Xem cấu trúc hệ thống
+          </button>
+        </div>
+      </div>
+
+      <!-- LEGO-inspired bold summary card block -->
+      <aside class="lobby-telemetry-card" aria-label="Chỉ số hệ thống">
+        <div class="telemetry-card-head">
+          <span class="telemetry-tag">DATASET SẴN SÀNG</span>
+          <span class="telemetry-badge">Offline Engine</span>
+        </div>
+        <div class="telemetry-stats">
+          <div class="t-stat">
+            <small>Bản ghi lịch sử</small>
+            <strong>10,000</strong>
+          </div>
+          <div class="t-stat">
+            <small>Tỷ lệ đúng hạn</small>
+            <strong class="accent">75.25%</strong>
+          </div>
+          <div class="t-stat">
+            <small>Tuyến GPS</small>
+            <strong>10,000</strong>
+          </div>
+          <div class="t-stat">
+            <small>Độ dài TB</small>
+            <strong>10.45 km</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lobby-footer">
+      <div class="lobby-footer-inner">
+        <span>Nhập CSV/XLSX · Haversine Distance · Risk Insights · GPS Routes</span>
+        <span>Logistics Intelligence System · v1.2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: SPLIT-SCREEN LOGIN (60% Visual / 40% Form — Yellow & Black) -->
+  <section id="lobbyLogin" class="lobby-view is-hidden-right" aria-label="Đăng nhập LOGISTICS IQ" aria-hidden="true">
+    <div class="login-split">
+      <!-- LEFT 60%: VISUAL PANEL -->
+      <div class="login-visual">
+        <div class="login-visual-bg" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1766561994067-dbd575e1cff2?auto=format&fit=crop&w=1600&q=80"
+            alt=""
+            onerror="this.style.display='none'"
+          >
+          <div class="login-visual-scrim"></div>
+          <div class="lobby-grid-bg"></div>
+          <div class="login-yellow-block"></div>
+        </div>
+
+        <div class="login-visual-top">
+          <span class="telemetry-tag">LOGISTICS IQ DISPATCH</span>
+          <span class="telemetry-badge">Yellow–Black Suite</span>
+        </div>
+
+        <div class="login-visual-center">
+          <h2>Điều phối <span>Thông minh.</span></h2>
+          <p>Biến dữ liệu GPS lịch sử thành thông tin vận hành chính xác.</p>
+
+          <div class="login-mini-preview">
+            <div class="mini-preview-row">
+              <span>Haversine Engine</span>
+              <strong>Active · UTC Sync</strong>
+            </div>
+            <div class="mini-preview-row">
+              <span>Local SQLite Database</span>
+              <strong>Ready (30k rows)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-visual-foot">
+          <span>FastAPI + SQLite + Interactive Telemetry</span>
+        </div>
+      </div>
+
+      <!-- RIGHT 40%: LOGIN FORM PANEL -->
+      <div class="login-form-panel">
+        <div class="login-top-nav">
+          <button type="button" id="backToLandingBtn" class="btn secondary small back-lobby-btn">
+            <span aria-hidden="true">←</span>
+            <span>Quay lại trang chủ</span>
+          </button>
+        </div>
+
+        <div class="login-box">
+          <div class="login-brand-row">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 21V9h14v12M19 13h5l4 5v3h-9M5 21h3m7 0h6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="11.5" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="24" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+              </svg>
+            </span>
+            <div>
+              <strong class="login-wordmark">LOGISTICS<span>IQ</span></strong>
+              <small class="login-subword">Intelligence system</small>
+            </div>
+          </div>
+
+          <h1 class="login-title">Đăng nhập hệ thống</h1>
+          <p class="login-subtitle">Đăng nhập để tiếp tục vào không gian phân tích dữ liệu.</p>
+
+          <div id="loginFormError" class="login-alert hidden" role="alert" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="loginFormErrorText"></span>
+          </div>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="login-field">
+              <label for="loginUsername">Tên đăng nhập <span class="req" aria-hidden="true">*</span></label>
+              <div class="login-input-wrap">
+                <input
+                  id="loginUsername"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Nhập tên đăng nhập"
+                  aria-describedby="loginUsernameError"
+                  aria-invalid="false"
+                >
+              </div>
+              <p id="loginUsernameError" class="field-error hidden" aria-live="polite"></p>
+            </div>
+
+            <div class="login-field">
+              <label for="loginPassword">Mật khẩu <span class="req" aria-hidden="true">*</span></label>
+              <div class="login-input-wrap">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  aria-describedby="loginPasswordError"
+                  aria-invalid="false"
+                >
+                <button
+                  type="button"
+                  id="toggleLoginPassword"
+                  class="pw-toggle"
+                  aria-label="Hiện mật khẩu"
+                  aria-pressed="false"
+                >
+                  <svg id="pwEyeOpen" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg id="pwEyeOff" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+              <p id="loginPasswordError" class="field-error hidden" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn login-submit-btn">
+              <span id="loginBtnSpinner" class="spinner hidden" aria-hidden="true"></span>
+              <span id="loginBtnText">ĐĂNG NHẬP</span>
+            </button>
+          </form>
+
+          <div class="demo-chip">
+            <span>Demo: <strong>admin</strong> / <strong>LISdemo123!</strong></span>
+            <button type="button" id="autofillDemoBtn" class="demo-fill-btn">Điền nhanh</button>
+          </div>
+        </div>
+
+        <div class="login-bottom-note">
+          <span>Local Workspace · Offline Ready</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================================================
+     MAIN APPLICATION SHELL (Revealed after Login)
+     ======================================================================== -->
+<div class="shell is-locked" id="appShell">
+  <!-- PRIMARY SIGNAL-YELLOW HEADER (LEGO-inspired top bar) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="mobile-menu icon-button" id="mobileMenu" type="button" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="brand" role="banner">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 21V9h14v12M19 13h5l4 5v3h-9M5 21h3m7 0h6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="11.5" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+              <circle cx="24" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+              <path d="m6 5 6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>LOGISTICS<span>IQ</span></strong>
+            <small>Intelligence system</small>
+          </div>
+        </div>
+
+        <div class="crumb" aria-label="Current view">
+          <span class="crumb-root">Workspace</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span id="crumb">Overview</span>
+        </div>
+      </div>
+
+      <!-- Black Pill Quick-Search (matches lego.com header rhythm) -->
+      <form class="top-search" id="topSearchForm" role="search" aria-label="Quick search delivery ID">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="topSearchInput" type="search" placeholder="Search Delivery ID (e.g. DLV-000001)" autocomplete="off" aria-label="Search delivery ID">
+      </form>
+
+      <div class="top-right">
+        <span class="source-tag"><i aria-hidden="true"></i> Historical data</span>
+        <button class="icon-button top-action-btn" id="refresh" type="button" title="Refresh data" aria-label="Refresh data">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+        </button>
+        <button class="btn small logout-pill" id="logoutBtn" type="button" title="Đăng xuất về màn hình đăng nhập">
+          Đăng xuất
+        </button>
+        <div class="avatar" id="operatorAvatar" title="Operator: admin" aria-label="Operator avatar">A</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DARK SUB-NAVIGATION BAR (Desktop horizontal strip / Mobile slide-over drawer) -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-drawer-head">
+      <div class="brand compact">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 21V9h14v12M19 13h5l4 5v3h-9M5 21h3m7 0h6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="11.5" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="24" cy="21" r="3" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LOGISTICS<span>IQ</span></strong>
+          <small>Operations suite</small>
+        </div>
+      </div>
+      <button class="drawer-close icon-button" id="drawerClose" type="button" aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav id="navigation">
+      <div class="nav-label">OPERATIONS</div>
+      <button type="button" data-view="dashboard" class="active"><span class="nav-icon" data-icon="dashboard"></span>Overview</button>
+      <button type="button" data-view="deliveries"><span class="nav-icon" data-icon="list"></span>Deliveries</button>
+      <button type="button" data-view="analytics"><span class="nav-icon" data-icon="chart"></span>Performance analysis</button>
+      <button type="button" data-view="risk"><span class="nav-icon" data-icon="alert"></span>Risk insights</button>
+
+      <div class="nav-label">GPS &amp; DRIVERS</div>
+      <button type="button" data-view="gps"><span class="nav-icon" data-icon="map"></span>GPS routes</button>
+      <button type="button" data-view="drivers"><span class="nav-icon" data-icon="users"></span>Driver &amp; trip review</button>
+
+      <div class="nav-label">DATA &amp; REPORTS</div>
+      <button type="button" data-view="data"><span class="nav-icon" data-icon="database"></span>Data management</button>
+      <button type="button" data-view="reports"><span class="nav-icon" data-icon="file"></span>Reports &amp; exports</button>
+      <button type="button" data-view="settings"><span class="nav-icon" data-icon="users"></span>Settings &amp; accounts</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Local workspace</strong>
+        <small>Offline analysis available</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main>
+    <div id="main" class="main">
+      <div class="loading"><span class="spinner"></span>Loading dataset…</div>
+    </div>
+    <footer>
+      <div class="foot-brand">
+        <span class="foot-dot" aria-hidden="true"></span>
+        <span>Logistics Intelligence System</span>
+      </div>
+      <span>Academic prototype · v1.2</span>
+    </footer>
+  </main>
+</div>
+
+<dialog id="detail">
+  <div id="detailBody"></div>
+  <div class="dialog-actions">
+    <button class="btn secondary" id="closeDetail" type="button">Close</button>
+  </div>
+</dialog>
+
+<dialog id="lobbyModal">
+  <div id="lobbyModalBody"></div>
+  <div class="dialog-actions">
+    <button class="btn secondary" id="closeLobbyModal" type="button">Đóng</button>
+    <button class="btn" id="lobbyModalLogin" type="button">Đăng nhập ngay →</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n.js?v=3" defer></script><script src="/assets/app.js?v=20261225-3" defer></script>
+</body>
+</html>
